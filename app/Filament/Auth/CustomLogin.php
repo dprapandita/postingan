@@ -2,17 +2,17 @@
 
 namespace App\Filament\Auth;
 
-use Filament\Forms\Components\Component;
+use Filament\Auth\Pages\Login;
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Component;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Pages\Auth\Login as BaseAuthPage;
 use Illuminate\Validation\ValidationException;
 
-class CustomLogin extends BaseAuthPage
+class CustomLogin extends Login
 {
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form->schema([
+        return $schema->components([
             $this->getLoginComponent(),
             $this->getPasswordFormComponent(),
             $this->getRememberFormComponent(),
